@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  web:
+    image: odoo:17
+    container_name: odoo_web
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8070:8069"   
+      - "8072:8072"   
+    volumes:
+      - odoo_data:/var/lib/odoo
+      - ./addons:/mnt/extra-addons
+      - ./config/odoo.conf:/etc/odoo/odoo.conf
+    environment:
+      - HOST=db
+      - USER=odoo
+      - PASSWORD=odoo
+      - DB_NAME=odoo_db2      
+    command: ["odoo", "-c", "/etc/odoo/odoo.conf"]
+    restart: unless-stopped
+
+  db:
+    image: postgres:15
+    container_name: odoo_db2
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=odoo_db2
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=odoo
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  odoo_data:

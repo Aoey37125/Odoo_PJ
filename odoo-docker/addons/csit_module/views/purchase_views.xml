@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View: รายการจัดซื้อ/จัดจ้าง -->
+    <record id="view_purchase_request_form" model="ir.ui.view">
+        <field name="name">csit.purchase.request.form</field>
+        <field name="model">csit.purchase.request</field>
+        <field name="arch" type="xml">
+            <form string="จัดซื้อ/จัดจ้าง">
+                <sheet>
+                    <group>
+                        <field name="budget_id" required="1"/>
+                        <field name="sub_budget_id" required="1"/>
+                        <field name="sub_budget_type" readonly="1"/>
+                        <field name="date" required="1"/>
+                    </group>
+                    <group>
+                        <field name="purpose" required="1"/>
+                        <field name="company_name" required="1"/>
+                        <field name="amount" required="1"/>
+                    </group>
+                    <group>
+                        <field name="delivery_slip" widget="pdf_viewer"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tree View: รายการจัดซื้อ/จัดจ้าง -->
+    <record id="view_purchase_request_tree" model="ir.ui.view">
+        <field name="name">csit.purchase.request.tree</field>
+        <field name="model">csit.purchase.request</field>
+        <field name="arch" type="xml">
+            <tree string="รายการจัดซื้อ/จัดจ้าง">
+                <field name="date"/>
+                <field name="budget_id"/>
+                <field name="sub_budget_id"/>
+                <field name="sub_budget_type"/>
+                <field name="purpose"/>
+                <field name="company_name"/>
+                <field name="amount"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_purchase_request" model="ir.actions.act_window">
+        <field name="name">จัดซื้อ/จัดจ้าง</field>
+        <field name="res_model">csit.purchase.request</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

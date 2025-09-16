@@ -1,0 +1,181 @@
+<odoo>
+    <!-- Tree View: ข้อมูลห้องเรียน -->
+    <record id="view_classroom_tree" model="ir.ui.view">
+        <field name="name">classroom.tree</field>
+        <field name="model">csit.classroom</field>
+        <field name="arch" type="xml">
+            <tree string="ข้อมูลห้องเรียน">
+                <field name="name" string="เลขห้อง"/>
+                <field name="room_type" string="ประเภทห้อง"/>
+                <field name="capacity" string="จำนวนที่นั่ง"/>
+                <field name="computer_count" string="จำนวนคอมพิวเตอร์"/>
+                <field name="current_status" string="สถานะปัจจุบัน" widget="statusbar"
+                    options="{'statusbar_visible': ['available', 'in_use', 'maintenance', 'out_of_service']}"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View: ข้อมูลห้องเรียน -->
+    <record id="view_classroom_form" model="ir.ui.view">
+        <field name="name">classroom.form</field>
+        <field name="model">csit.classroom</field>
+        <field name="arch" type="xml">
+            <form string="ข้อมูลห้องเรียน">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" string="เลขห้อง"/>
+                            <field name="room_type" string="ประเภทห้อง"/>
+                            <field name="current_status" string="สถานะปัจจุบัน" widget="statusbar"
+                                options="{'clickable': True, 'statusbar_visible': ['available', 'in_use', 'maintenance', 'out_of_service']}"/>
+                        </group>
+                        <group>
+                            <field name="capacity" string="จำนวนที่นั่ง"/>
+                            <field name="computer_count" string="จำนวนคอมพิวเตอร์"/>
+                        </group>
+                    </group>
+                    <group string="อุปกรณ์ในห้องเรียน">
+                        <field name="equipment_ids">
+                            <tree string="อุปกรณ์ในห้องเรียน">
+                                <field name="name" string="ชื่ออุปกรณ์"/>
+                                <field name="quantity" string="จำนวน"/>
+                                <field name="status" string="สถานะ"/>
+                                <field name="description" string="รายละเอียดเพิ่มเติม"/>
+                            </tree>
+                            <form string="อุปกรณ์ในห้องเรียน">
+                                <group>
+                                    <field name="name" string="ชื่ออุปกรณ์"/>
+                                    <field name="quantity" string="จำนวน"/>
+                                    <field name="status" string="สถานะ"/>
+                                    <field name="description" string="รายละเอียดเพิ่มเติม"/>
+                                </group>
+                            </form>
+                        </field>
+                    </group>
+                    <notebook>
+                        <page string="ตารางการใช้ห้อง">
+                            <field name="schedule_ids">
+                                <tree string="ตารางการใช้ห้อง">
+                                    <field name="course_id" string="วิชา"/>
+                                    <field name="day_of_week" string="วันในสัปดาห์"/>
+                                    <field name="start_datetime" string="เวลาเริ่ม"/>
+                                    <field name="end_datetime" string="เวลาสิ้นสุด"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="การจองห้อง">
+                            <field name="booking_ids">
+                                <tree string="การจองห้อง">
+                                    <field name="booker_id" string="ผู้จอง"/>
+                                    <field name="start_datetime" string="เวลาเริ่ม"/>
+                                    <field name="end_datetime" string="เวลาสิ้นสุด"/>
+                                    <field name="state" string="สถานะการจอง" widget="statusbar"
+                                        options="{'statusbar_visible': ['draft', 'requested', 'approved', 'rejected', 'canceled']}"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+        <!-- Tree View: การจองห้อง -->
+        <record id="view_classroom_booking_tree" model="ir.ui.view">
+            <field name="name">classroom.booking.tree</field>
+            <field name="model">csit.classroom.booking</field>
+            <field name="arch" type="xml">
+                <tree string="การจองห้อง">
+                    <field name="classroom_id" string="ห้องเรียน"/>
+                    <field name="booker_id" string="ผู้จอง"/>
+                    <field name="start_datetime" string="เวลาเริ่ม"/>
+                    <field name="end_datetime" string="เวลาสิ้นสุด"/>
+                    <field name="state" string="สถานะการจอง" widget="statusbar"
+                        options="{'statusbar_visible': ['draft', 'requested', 'approved', 'rejected', 'canceled']}"/>
+                </tree>
+            </field>
+        </record>
+
+    <!-- Form View: การจองห้อง -->
+    <record id="view_classroom_booking_form" model="ir.ui.view">
+        <field name="name">classroom.booking.form</field>
+        <field name="model">csit.classroom.booking</field>
+        <field name="arch" type="xml">
+            <form string="การจองห้อง">
+                <sheet>
+                    <group>
+                        <field name="classroom_id" string="ห้องเรียน"/>
+                        <field name="booker_id" string="ผู้จอง"/>
+                        <field name="start_datetime" string="เวลาเริ่ม"/>
+                        <field name="end_datetime" string="เวลาสิ้นสุด"/>
+                        <field name="purpose" string="วัตถุประสงค์"/>
+                        <field name="state" string="สถานะการจอง" widget="statusbar"
+                            options="{'statusbar_visible': ['draft', 'requested', 'approved', 'rejected', 'canceled']}"/>
+                    </group>
+                    <footer>
+                        <button name="action_request" string="ส่งคำขอ" type="object" class="btn-primary"/>
+                        <button name="action_approve" string="อนุมัติ" type="object" class="btn-success"/>
+                        <button name="action_reject" string="ปฏิเสธ" type="object" class="btn-danger"/>
+                        <button name="action_cancel" string="ยกเลิก" type="object" class="btn-secondary"/>
+                        <button name="action_reset" string="รีเซ็ต" type="object" class="btn-secondary"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <!-- Tree View: ตารางการใช้ห้องเรียน -->
+    <record id="view_classroom_schedule_tree" model="ir.ui.view">
+    <field name="name">classroom.schedule.tree</field>
+        <field name="model">csit.classroom.schedule</field>
+        <field name="arch" type="xml">
+            <tree string="ตารางการใช้ห้องเรียน" default_order="classroom_id">
+                <field name="classroom_id" string="ห้องเรียน"/>
+                <field name="course_id" string="วิชา"/>
+                <field name="day_of_week" string="วันในสัปดาห์"/>
+                <field name="start_datetime" string="เวลาเริ่ม"/>
+                <field name="end_datetime" string="เวลาสิ้นสุด"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View: ตารางการใช้ห้องเรียน -->
+    <record id="view_classroom_schedule_form" model="ir.ui.view">
+        <field name="name">classroom.schedule.form</field>
+        <field name="model">csit.classroom.schedule</field>
+        <field name="arch" type="xml">
+            <form string="ตารางการใช้ห้องเรียน">
+                <sheet>
+                    <group>
+                        <field name="course_id" string="วิชา"/>
+                        <field name="classroom_id" string="ห้องเรียน"/>
+                        <field name="day_of_week" string="วันในสัปดาห์"/>
+                        <field name="start_datetime" string="เวลาเริ่ม"/>
+                        <field name="end_datetime" string="เวลาสิ้นสุด"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action: ข้อมูลห้องเรียน -->
+    <record id="action_classroom" model="ir.actions.act_window">
+        <field name="name">ข้อมูลห้องเรียน</field>
+        <field name="res_model">csit.classroom</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Action: ตารางการใช้ห้องเรียน -->
+    <record id="action_classroom_schedule" model="ir.actions.act_window">
+        <field name="name">ตารางการใช้ห้องเรียน</field>
+        <field name="res_model">csit.classroom.schedule</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'group_by': 'classroom_id'}</field>
+    </record>
+
+    <!-- Action: การจองห้อง -->
+    <record id="action_classroom_booking" model="ir.actions.act_window">
+        <field name="name">การจองห้อง/ยืมห้อง</field>
+        <field name="res_model">csit.classroom.booking</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

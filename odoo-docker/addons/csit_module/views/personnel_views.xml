@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Kanban View -->
+    <record id="view_csit_personnel_kanban" model="ir.ui.view">
+        <field name="name">csit.personnel.kanban</field>
+        <field name="model">csit.personnel</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_small_column">
+                <field name="image"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <!-- เพิ่ม t-att-href เพื่อเชื่อมโยงไปยัง Form View -->
+                        <a class="o_kanban_record p-3"
+                            t-att-data-id="record.id"
+                            t-att-record-id="record.id"
+                            t-att-href="'/web#id=' + record.id.raw_value + '&amp;model=csit.personnel&amp;view_type=form'"
+                            style="display: block; border: 1px solid #ddd; border-radius: 10px; margin-bottom: 20px; background: white; cursor: pointer; padding: 20px; text-decoration: none; color: inherit;">
+                            
+                            <div class="d-flex align-items-center">
+                                <!-- ส่วนแสดงรูปภาพ -->
+                                <div style="margin-right: 15px; flex-shrink: 0;">
+                                    <field name="image" widget="image" 
+                                        class="oe_avatar"
+                                        options="{
+                                            'size': [100, 100],
+                                            'preview_image': 'image',
+                                            'zoom': true,
+                                            'resize': true
+                                        }"
+                                        style="
+                                            border-radius: 50%;
+                                            width: 100px;
+                                            height: 100px;
+                                            object-fit: cover;
+                                            object-position: center;
+                                            border: 1px solid #f0f0f0;
+                                        "/>
+                                    <div t-if="!record.image.raw_value"
+                                        style="width: 100px; height: 100px; background: #f5f5f5; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #999;">
+                                        <i class="fa fa-user" style="font-size: 30px;"/>
+                                    </div>
+                                </div>
+                                
+                                <!-- ส่วนแสดงข้อความ -->
+                                <div style="flex-grow: 1; min-width: 0;">
+                                    <strong style="font-size: 16px; display: block; margin-bottom: 5px; overflow: hidden; text-overflow: ellipsis; color: #333;">
+                                        <field name="name"/>
+                                    </strong>
+                                    <div style="font-size: 14px; color: #666; margin-bottom: 3px; overflow: hidden; text-overflow: ellipsis; font-style: italic;">
+                                        <field name="english_name"/>
+                                    </div>
+                                    <div style="font-size: 14px; color: #444; overflow: hidden; text-overflow: ellipsis;">
+                                        <field name="position"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>  
+    <!-- Tree View -->
+    <record id="view_personnel_tree" model="ir.ui.view">
+        <field name="name">csit.personnel.tree</field>
+        <field name="model">csit.personnel</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="image" widget="image" options="{'size': [40, 50]}" />
+                <field name="name"/>
+                <field name="position"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_personnel_search" model="ir.ui.view">
+        <field name="name">csit.personnel.search</field>
+        <field name="model">csit.personnel</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="position"/>
+                <field name="research_field"/>
+                <separator/>
+                <filter string="อาจารย์ที่เปิดใช้งาน" name="active" domain='[("active","=",True)]'/>
+                <filter string="อาจารย์ที่ไม่ได้เปิดใช้งาน" name="inactive" domain='[("active","=",False)]'/>
+                <group expand="0" string="จัดกลุ่มตาม">
+                    <filter string="ตำแหน่ง" name="position" context="{'group_by':'position'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_personnel" model="ir.actions.act_window">
+        <field name="name">บุคลากร</field>
+        <field name="res_model">csit.personnel</field>
+        <field name="view_mode">kanban,tree,form</field> 
+        <field name="context">{'search_default_active': 1, 'form_view_initial_mode': 'edit'}</field> 
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                ยังไม่มีข้อมูลบุคลากร
+            </p>
+            <p>
+                คลิกปุ่มสร้างเพื่อเพิ่มข้อมูลบุคลากรใหม่
+            </p>
+        </field>
+    </record>
+
+    <!-- 4. Form Views -->
+    <record id="view_csit_training_form" model="ir.ui.view">
+        <field name="name">csit.training.form</field>
+        <field name="model">csit.training</field>
+        <field name="arch" type="xml">
+            <form string="ข้อมูลการอบรม">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="ชื่อการอบรม..."/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="personnel_id"/>
+                            <field name="training_type_id"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                        <group>
+                            <field name="location"/>
+                            <field name="organizer"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="รายละเอียด">
+                            <field name="description" placeholder="รายละเอียดการอบรม..."/>
+                        </page>
+                        <page string="เอกสารแนบ">
+                            <field name="attachment_ids" widget="many2many_binary" options="{'accepted_file_extensions': 'pdf,doc,docx,xls,xlsx,jpg,png'}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+   <record id="view_personnel_form" model="ir.ui.view">
+    <field name="name">csit.personnel.form</field>
+    <field name="model">csit.personnel</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                <div class="oe_button_box" name="button_box">
+                    <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                        <field name="active" widget="boolean_button" options="{'terminology': 'archive'}"/>
+                    </button>
+                </div>
+                
+                
+                <div style="display: flex; align-items: flex-start; justify-content: space-between; margin: 15px 0 20px 0;">
+                    <!-- ข้อมูลชื่อ -->
+                    <div style="text-align: left; flex: 1; margin-top: 10px;">
+                        <h1 style="margin: 0; font-size: 28px; font-weight: bold; width: 100%;">
+                            <field name="name" placeholder="ชื่อ-นามสกุล" style="width: 100%;"/>
+                        </h1>
+                        <h2 style="margin: 5px 0 0 0; color: #666; font-size: 20px; width: 100%;">
+                            <field name="english_name" placeholder="ชื่อภาษาอังกฤษ" style="width: 100%;"/>
+                        </h2>
+                        <p style="margin: 5px 0 0 0; font-size: 18px; color: #333; width: 100%;">
+                            <strong>ตำแหน่ง</strong>
+                            <field name="position" placeholder="ตำแหน่ง" style="width: 100%;"/>
+                        </p>
+                    </div>
+                    
+                    <div style="margin: -20px 0 0 40px; position: relative; z-index: 1;">
+                        <field name="image" widget="image" 
+                               style="width: 200px; height: 200px; object-fit: cover; border-radius: 10px;"/>
+                    </div>
+                </div>
+                    
+                    <!-- แท็บข้อมูลเพิ่มเติม -->
+                    <notebook>
+                        <page string="คุณวุฒิ">
+                            <div style="width: 100%; padding: 10px;">
+                                <field name="education"
+                                    placeholder="รายละเอียดคุณวุฒิการศึกษา"
+                                    nolabel="1"
+                                    widget="textarea"
+                                    style="width: 100%; height: 200px; resize: vertical; line-height: 1.8em; font-size: 14px;"/>
+                            </div>
+                        </page>
+
+                        <page string="ประสบการณ์สอน">
+                            <div style="width: 100%; padding: 10px;">
+                                <field name="teaching_experience"
+                                    placeholder="รายละเอียดประสบการณ์สอน"
+                                    nolabel="1"
+                                    widget="textarea"
+                                    style="width: 100%; height: 200px; resize: vertical; line-height: 1.8em; font-size: 14px;"/>
+                            </div>
+                        </page>
+
+                        <page string="สาขาวิจัย">
+                            <div style="width: 100%; padding: 10px;">
+                                <field name="research_field"
+                                    placeholder="สาขาวิจัยที่เชี่ยวชาญ"
+                                    nolabel="1"
+                                    widget="textarea"
+                                    style="width: 100%; height: 200px; resize: vertical; line-height: 1.8em; font-size: 14px;"/>
+                            </div>
+                        </page>
+
+                        <page string="เอกสารงานวิจัย">
+                            <separator string="วารสารวิชาการระดับชาติ"/>
+                            <div style="width: 100%; padding: 10px;">
+                                <field name="journal_publications"
+                                    placeholder="รายการผลงานตีพิมพ์ในวารสาร"
+                                    nolabel="1"
+                                    widget="textarea"
+                                    style="width: 100%; height: 200px; resize: vertical; line-height: 1.8em; font-size: 14px;"/>
+                            </div>
+
+                            <separator string=" International Journals"/>
+                            <div style="width: 100%; padding: 10px;">
+                                <field name="international_journals"
+                                    placeholder="รายการผลงานการตีพิมพ์ระดับนานาชาติ"
+                                    nolabel="1"
+                                    widget="textarea"
+                                    style="width: 100%; height: 200px; resize: vertical; line-height: 1.8em; font-size: 14px;"/>
+                            </div>
+
+                            <separator string="International Conferences"/>
+                            <div style="width: 100%; padding: 10px;">
+                                <field name="international_conferences"
+                                    placeholder="รายการผลงานในการประชุมวิชาการระดับนานาชาติ"
+                                    nolabel="1"
+                                    widget="textarea"
+                                    style="width: 100%; height: 200px; resize: vertical; line-height: 1.8em; font-size: 14px;"/>
+                            </div>
+
+                            <separator string="งานประชุมวิชาการระดับชาติ"/>
+                            <div style="width: 100%; padding: 10px;">
+                                <field name="national_conferences"
+                                    placeholder="รายการผลงานในการประชุมวิชาการระดับชาติ"
+                                    nolabel="1"
+                                    widget="textarea"
+                                    style="width: 100%; height: 200px; resize: vertical; line-height: 1.8em; font-size: 14px;"/>
+                            </div>
+                        </page>
+                            <page string="ภาระการสอน">
+                            <field name="teaching_load_ids">
+                                <tree string="ภาระการสอน">
+                                    <field name="course_code" string="รหัสวิชา"/>
+                                    <field name="course_name" string="ชื่อรายวิชา"/>
+                                    <field name="semester" string="ภาคเรียน"/>
+                                </tree>
+                                <form string="ภาระการสอน">
+                                    <group>
+                                        <field name="course_id" string="รายวิชา"/>
+                                        <field name="course_code" string="รหัสวิชา"/>
+                                        <field name="course_name" string="ชื่อรายวิชา"/>
+                                        <field name="semester" string="ภาคเรียน"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_personnel_courses" model="ir.actions.act_window">
+        <field name="name">รายวิชาที่สอน</field>
+        <field name="res_model">csit.teaching.load</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('personnel_id', '=', active_id)]</field>
+        <field name="context">{'default_personnel_id': active_id}</field>
+    </record>
+
+    <!--  Menu Items -->
+    <menuitem id="menu_personnel"
+              name="บุคลากร"
+              action="action_personnel"
+              parent="menu_csit_root"
+              sequence="10"/>
+              
+</odoo>

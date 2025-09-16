@@ -1,0 +1,280 @@
+<odoo>
+  <!-- เมนูหลัก (Root Menu) -->
+  <menuitem 
+      id="menu_csit_root" 
+      name="CSIT"
+      sequence="10"/>
+
+    <!-- ########## ส่วนหลักสูตร ########## -->
+    <record id="action_curriculum" model="ir.actions.act_window">
+        <field name="name">ข้อมูลหลักสูตร</field>
+        <field name="res_model">csit.curriculum.info</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                ยังไม่มีข้อมูลหลักสูตร
+            </p>
+            <p>
+                คลิกปุ่มสร้างเพื่อเพิ่มข้อมูลหลักสูตร
+            </p>
+        </field>
+    </record>
+
+    <record id="action_courses" model="ir.actions.act_window">
+        <field name="name">รายวิชา(ที่เปิดสอน)</field>
+        <field name="res_model">csit.course</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                ยังไม่มีข้อมูลรายวิชา
+            </p>
+            <p>
+                คลิกปุ่มสร้างเพื่อเพิ่มข้อมูลรายวิชา
+            </p>
+        </field>
+    </record>
+
+    <menuitem 
+        id="menu_courses_root" 
+        name="หลักสูตร"
+        parent="menu_csit_root"
+        sequence="20"/>
+
+    <menuitem 
+        id="menu_curriculum_info" 
+        name="ข้อมูลหลักสูตร" 
+        parent="menu_courses_root" 
+        action="action_curriculum" 
+        sequence="10"/>
+
+    <menuitem 
+        id="menu_courses_subjects" 
+        name="รายวิชา(ที่เปิดสอน)"
+        parent="menu_courses_root"  
+        action="action_courses"  
+        sequence="20"/>
+    <!-- ############ เมนูหลัก: บุคลากร ############ -->
+    <menuitem 
+        id="menu_personnel_root"
+        name="บุคลากร"
+        parent="menu_csit_root"
+        sequence="10"/>
+
+    <record id="action_personnel" model="ir.actions.act_window">
+        <field name="name">ข้อมูลบุคลากร</field>
+        <field name="res_model">csit.personnel</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_active': 1}</field> 
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                ยังไม่มีข้อมูลบุคลากร
+            </p>
+            <p>
+                คลิกปุ่มสร้างเพื่อเพิ่มข้อมูลบุคลากรใหม่
+            </p>
+        </field>
+    </record>
+
+    <record id="action_training" model="ir.actions.act_window">
+        <field name="name">อบรม/สัมมนา</field>
+        <field name="res_model">csit.training</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                ยังไม่มีข้อมูลการอบรม/สัมมนา
+            </p>
+            <p>
+                คลิกปุ่มสร้างเพื่อเพิ่มข้อมูลการอบรม/สัมมนาใหม่
+            </p>
+        </field>
+    </record>
+
+    <menuitem 
+        id="menu_training"
+        name="อบรม/สัมมนา"
+        action="action_training"
+        parent="menu_personnel_root"
+        sequence="40"/>
+
+    <!-- ############ เมนูหลัก: คำสั่ง/งานที่ได้รับมอบหมาย ############ -->
+    <record id="action_assignment_order" model="ir.actions.act_window">
+        <field name="name">คำสั่ง/งานที่ได้รับมอบหมาย</field>
+        <field name="res_model">csit.assignment.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                ยังไม่มีข้อมูลคำสั่ง/งานที่ได้รับมอบหมาย
+            </p>
+            <p>
+                คลิกปุ่มสร้างเพื่อเพิ่มข้อมูลคำสั่ง/งานใหม่
+            </p>
+        </field>
+    </record>
+
+    <menuitem 
+        id="menu_assignment_root"
+        name="คำสั่ง/งานที่ได้รับมอบหมาย"
+        action="action_assignment_order"
+        parent="menu_csit_root"
+        sequence="50"/>
+
+    <!-- ############ ส่วนห้องเรียน ############ -->
+    <menuitem 
+        id="menu_classroom_root"
+        name="ห้องเรียน"
+        parent="menu_csit_root"
+        sequence="60"/>
+
+    <record id="action_classroom" model="ir.actions.act_window">
+        <field name="name">ห้องเรียน</field>
+        <field name="res_model">csit.classroom</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                ยังไม่มีข้อมูลห้องเรียน
+            </p>
+            <p>
+                คลิกปุ่มสร้างเพื่อเพิ่มข้อมูลห้องเรียนใหม่
+            </p>
+        </field>
+    </record>
+
+    <menuitem 
+        id="menu_classroom_info"
+        name="ข้อมูลห้องเรียน"
+        parent="menu_classroom_root"
+        action="action_classroom"
+        sequence="10"/>
+
+    <record id="action_classroom_schedule" model="ir.actions.act_window">
+        <field name="name">ตารางการใช้ห้องเรียน</field>
+        <field name="res_model">csit.classroom.schedule</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem 
+        id="menu_classroom_schedule"
+        name="ตารางการใช้งานห้องเรียน"
+        parent="menu_classroom_root"
+        action="action_classroom_schedule"
+        sequence="20"/>
+
+    <record id="action_classroom_booking" model="ir.actions.act_window">
+        <field name="name">การจองห้องเรียน</field>
+        <field name="res_model">csit.classroom.booking</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'default_booker_id': uid}</field>
+    </record>
+
+    <menuitem 
+        id="menu_classroom_booking"
+        name="จองห้อง/ยืมห้อง"
+        parent="menu_classroom_root"
+        action="action_classroom_booking"
+        sequence="30"/>
+
+   <!-- ########## ส่วนปฏิทิน ########## -->
+    <record id="csit_action_calendar_academic" model="ir.actions.act_window">
+        <field name="name">ปฏิทินการศึกษา</field>
+        <field name="res_model">csit.calendar</field> <!-- แก้ไขชื่อโมเดล -->
+        <field name="view_mode">calendar,tree,form</field>
+        <field name="domain">[('calendar_type', '=', 'academic')]</field> <!-- เพิ่ม domain -->
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                ยังไม่มีข้อมูลปฏิทินการศึกษา
+            </p>
+            <p>
+                คลิกปุ่มสร้างเพื่อเพิ่มกิจกรรมในปฏิทินการศึกษา
+            </p>
+        </field>
+    </record>
+
+    <record id="csit_action_calendar_project" model="ir.actions.act_window">
+        <field name="name">ปฏิทินโครงงาน</field>
+        <field name="res_model">csit.calendar</field> <!-- แก้ไขชื่อโมเดล -->
+        <field name="view_mode">calendar,tree,form</field>
+        <field name="domain">[('calendar_type', '=', 'project')]</field> <!-- เพิ่ม domain -->
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                ยังไม่มีข้อมูลปฏิทินโครงงาน
+            </p>
+            <p>
+                คลิกปุ่มสร้างเพื่อเพิ่มกิจกรรมในปฏิทินโครงงาน
+            </p>
+        </field>
+    </record>
+
+    <menuitem 
+        id="csit_menu_calendar_main" 
+        name="ปฏิทิน" 
+        parent="menu_csit_root" 
+        sequence="70"/>
+
+    <menuitem 
+        id="csit_menu_calendar_academic"
+        name="ปฏิทินการศึกษา"
+        parent="csit_menu_calendar_main"
+        action="csit_action_calendar_academic"
+        sequence="10"/>
+
+    <menuitem 
+        id="csit_menu_calendar_project"
+        name="ปฏิทินโครงงาน"
+        parent="csit_menu_calendar_main"
+        action="csit_action_calendar_project"
+        sequence="20"/>
+
+    <!-- ########## ส่วนงบประมาณ ########## -->
+    <menuitem 
+        id="menu_budget_root" 
+        name="งบประมาณ" 
+        parent="menu_csit_root"
+        sequence="20"/>
+
+    <record id="action_procurement_budget" model="ir.actions.act_window">
+        <field name="name">งบประมาณจัดซื้อพัสดุ</field>
+        <field name="res_model">csit.procurement.budget</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem 
+        id="menu_procurement_budget" 
+        name="งบประมาณจัดซื้อพัสดุ" 
+        parent="menu_budget_root" 
+        action="action_procurement_budget"
+        sequence="10"/>
+
+    <record id="action_purchase_request" model="ir.actions.act_window">
+        <field name="name">จัดซื้อ/จัดจ้าง</field>
+        <field name="res_model">csit.purchase.request</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem 
+        id="menu_purchase_request" 
+        name="จัดซื้อ/จัดจ้าง" 
+        parent="menu_budget_root" 
+        action="action_purchase_request"
+        sequence="20"/>
+
+    <record id="action_budget_transfer" model="ir.actions.act_window">
+        <field name="name">โยกย้ายงบประมาณ</field>
+        <field name="res_model">csit.budget.transfer</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                ยังไม่มีข้อมูลการโยกย้ายงบประมาณ
+            </p>
+            <p>
+                คลิกปุ่มสร้างเพื่อเพิ่มข้อมูลการโยกย้ายงบประมาณใหม่
+            </p>
+        </field>
+    </record>
+
+    <menuitem 
+        id="menu_budget_transfer" 
+        name="โยกย้ายงบประมาณ" 
+        parent="menu_budget_root" 
+        action="action_budget_transfer"
+        sequence="30"/>
+</odoo>

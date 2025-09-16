@@ -1,0 +1,54 @@
+<odoo>
+    <data>
+        <!-- Form View -->
+  <record id="view_curriculum_form" model="ir.ui.view">
+    <field name="name">csit.curriculum.form</field>
+    <field name="model">csit.curriculum.info</field>
+    <field name="arch" type="xml">
+        <form string="ข้อมูลหลักสูตร">
+            <sheet>
+                <group>
+                    <field name="name" placeholder="กรุณากรอกชื่อหลักสูตร"/>
+                </group>
+                <notebook>
+                    <page string="รายวิชาในหลักสูตร">
+                        <field name="course_ids">
+                            <tree string="รายวิชา">
+                                <field name="name" string="ชื่อวิชา"/>
+                                <field name="course_code" string="รหัสวิชา"/>
+                                <field name="instructor_ids" widget="many2many_tags" string="อาจารย์ผู้สอน"/>
+                            </tree>
+                        </field>
+                    </page>
+                </notebook>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+        <!-- Tree View -->
+        <record id="view_curriculum_info_tree" model="ir.ui.view">
+            <field name="name">csit.curriculum.info.tree</field>
+            <field name="model">csit.curriculum.info</field>
+            <field name="arch" type="xml">
+                <tree string="ข้อมูลหลักสูตร">
+                    <field name="name"/>
+                    <field name="course_ids" string="จำนวนรายวิชา" widget="statinfo"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Action Window -->
+       <record id="action_curriculum_info" model="ir.actions.act_window">
+            <field name="name">ข้อมูลหลักสูตร</field>
+            <field name="res_model">csit.curriculum.info</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    ยังไม่มีข้อมูลหลักสูตร
+                </p>
+                <p>กดปุ่ม <strong>สร้าง</strong> เพื่อเพิ่มข้อมูลหลักสูตรใหม่</p>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,44 @@
+<odoo>
+    <!-- Budget Category Tree View -->
+    <record id="view_budget_category_tree" model="ir.ui.view">
+        <field name="name">csit.budget.category.tree</field>
+        <field name="model">csit.budget.category</field>
+        <field name="arch" type="xml">
+            <tree string="หมวดหมู่งบประมาณ" parent_field="parent_id">
+                <field name="name"/>
+                <field name="code"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Budget Category Form View -->
+   <record id="view_budget_category_form" model="ir.ui.view">
+        <field name="name">csit.budget.category.form</field>
+        <field name="model">csit.budget.category</field>
+        <field name="arch" type="xml">
+            <form string="หมวดหมู่งบประมาณ">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="parent_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_budget_category" model="ir.actions.act_window">
+        <field name="name">หมวดหมู่งบประมาณ</field>
+        <field name="res_model">csit.budget.category</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_budget_category"
+              name="หมวดหมู่งบประมาณ"
+              parent="menu_budget_root"
+              action="action_budget_category"
+              sequence="18"/>
+</odoo>

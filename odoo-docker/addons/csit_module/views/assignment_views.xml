@@ -1,0 +1,44 @@
+<odoo>
+    <!-- Tree View -->
+    <record id="view_assignment_order_tree" model="ir.ui.view">
+        <field name="name">csit.assignment.order.tree</field>
+        <field name="model">csit.assignment.order</field>
+        <field name="arch" type="xml">
+            <tree string="คำสั่ง/งานที่ได้รับมอบหมาย">
+                <field name="name"/>
+                <field name="personnel_id" string="บุคลากร"/>
+                <field name="order_type"/>
+                <field name="date"/>
+                <field name="date_buddhist" string="วันที่"/>
+                <field name="file_attachment" widget="binary"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_assignment_order_form" model="ir.ui.view">
+        <field name="name">csit.assignment.order.form</field>
+        <field name="model">csit.assignment.order</field>
+        <field name="arch" type="xml">
+            <form string="รายละเอียดคำสั่ง">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="personnel_id" string="บุคลากร"/>
+                        <field name="order_type"/>
+                        <field name="date"/>
+                        <field name="description" widget="textarea"/>
+                        <field name="file_attachment" widget="binary"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_assignment_order" model="ir.actions.act_window">
+        <field name="name">คำสั่ง/งานที่ได้รับมอบหมาย</field>
+        <field name="res_model">csit.assignment.order</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

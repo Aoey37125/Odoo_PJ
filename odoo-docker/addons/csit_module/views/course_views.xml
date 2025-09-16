@@ -1,0 +1,79 @@
+<odoo>
+    <!-- Action -->
+    <record id="action_course" model="ir.actions.act_window">
+        <field name="name">รายวิชาที่เปิดสอน</field>
+        <field name="res_model">csit.course</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                ยังไม่มีข้อมูลรายวิชา
+            </p>
+            <p>
+                คลิกปุ่มสร้างเพื่อเพิ่มข้อมูลรายวิชา
+            </p>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_csit_course_tree" model="ir.ui.view">
+        <field name="name">csit.course.tree</field>
+        <field name="model">csit.course</field>
+        <field name="arch" type="xml">
+            <tree string="รายวิชาที่เปิดสอน">
+                <field name="name" string="ชื่อวิชา"/>
+                <field name="course_code" string="รหัสวิชา"/>
+                <field name="credits" string="หน่วยกิต"/>
+                <field name="semester" string="ภาคเรียน"/>
+                <field name="academic_year" string="ปีการศึกษา"/>
+                <field name="instructor_ids" string="อาจารย์ผู้สอน" widget="many2many_tags" options="{'no_create': True}"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_course_form" model="ir.ui.view">
+        <field name="name">csit.course.form</field>
+        <field name="model">csit.course</field>
+        <field name="arch" type="xml">
+            <form string="รายวิชา (ที่เปิดสอน)">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" string="ชื่อวิชา" placeholder="กรุณากรอกชื่อวิชา"/>
+                            <field name="course_code" string="รหัสวิชา" placeholder="กรุณากรอกรหัสวิชา"/>
+                        </group>
+                        <group>
+                            <field name="credits" string="หน่วยกิต" placeholder="กรุณากรอกหน่วยกิต"/>
+                            <field name="semester" string="ภาคเรียน"/>
+                            <field name="academic_year" string="ปีการศึกษา" placeholder="กรุณากรอกปีการศึกษา"/>
+                            <field name="curriculum_id" string="หลักสูตร" placeholder="กรุณาเลือกหลักสูตร"/>
+                        </group>
+                        <group string="อาจารย์ผู้สอน">
+                            <field name="instructor_ids" string="อาจารย์ผู้สอน" widget="many2many_tags" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="description" string="รายละเอียดวิชา" placeholder="กรุณากรอกรายละเอียดวิชา"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="ภาระการสอน">
+                            <field name="teaching_load_ids" context="{'default_course_id': active_id}" mode="tree,form" nolabel="1">
+                                <tree string="ภาระการสอน" editable="bottom">
+                                    <field name="personnel_id" string="อาจารย์"/>
+                                    <field name="semester" string="ภาคเรียน"/>
+                                </tree>
+                                <form string="ภาระการสอน">
+                                    <group>
+                                        <field name="personnel_id" string="อาจารย์"/>
+                                        <field name="semester" string="ภาคเรียน"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

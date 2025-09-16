@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View -->
+    <record id="view_procurement_budget_tree" model="ir.ui.view">
+        <field name="name">csit.procurement.budget.tree</field>
+        <field name="model">csit.procurement.budget</field>
+        <field name="arch" type="xml">
+            <tree string="งบประมาณจัดซื้อพัสดุ">
+                <field name="name" string="ชื่องบประมาณ"/> <!-- แสดงชื่อโครงการ -->
+                <field name="fiscal_year" string="ปีงบประมาณ"/>
+                <field name="curriculum" string="หลักสูตร"/>
+                <field name="total_budget" string="งบประมาณที่ได้รับ"/>
+                <field name="used_budget" string="งบที่ใช้ไป" readonly="1"/>
+                <field name="remaining_budget" string="งบคงเหลือ" readonly="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_procurement_budget_form" model="ir.ui.view">
+        <field name="name">csit.procurement.budget.form</field>
+        <field name="model">csit.procurement.budget</field>
+        <field name="arch" type="xml">
+            <form string="งบประมาณจัดซื้อพัสดุ">
+                <sheet>
+                    <group>
+                        <field name="name" string="ชื่องบประมาณ" required="1"/> <!-- เพิ่มฟิลด์ชื่อ -->
+                    </group>
+                    <group>
+                        <field name="start_date" string="วันที่เริ่มต้น" required="1"/>
+                        <field name="end_date" string="วันที่สิ้นสุด" readonly="1"/>
+                        <field name="fiscal_year" string="ปีงบประมาณ" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="curriculum" string="หลักสูตร" required="1"/>
+                        <field name="total_budget" string="งบประมาณที่ได้รับ" required="1"/>
+                        <field name="used_budget" string="งบที่ใช้ไป" readonly="1"/>
+                        <field name="remaining_budget" string="งบคงเหลือ" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="งบประมาณย่อย">
+                            <field name="sub_budget_ids">
+                                <tree editable="bottom">
+                                    <field name="category_id" string="ประเภทงบประมาณ" required="1"/> <!-- เปลี่ยนจาก category เป็น category_id -->
+                                    <field name="allocated_budget" string="งบที่จัดสรร" required="1"/>
+                                    <field name="used_budget" string="งบที่ใช้ไป" readonly="1"/>
+                                    <field name="remaining_budget" string="งบคงเหลือ" readonly="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="รายการจัดซื้อ">
+                            <field name="purchase_ids">
+                                <tree editable="bottom">
+                                    <field name="purpose" string="วัตถุประสงค์" required="1"/>
+                                    <field name="company_name" string="ชื่อบริษัท" required="1"/>
+                                    <field name="amount" string="จำนวนเงิน" required="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_procurement_budget" model="ir.actions.act_window">
+        <field name="name">งบประมาณจัดซื้อพัสดุ</field>
+        <field name="res_model">csit.procurement.budget</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

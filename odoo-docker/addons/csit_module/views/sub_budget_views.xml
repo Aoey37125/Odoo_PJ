@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sub Budget Tree View -->
+    <record id="view_sub_budget_tree" model="ir.ui.view">
+        <field name="name">csit.sub.budget.tree</field>
+        <field name="model">csit.sub.budget</field>
+        <field name="arch" type="xml">
+            <tree string="งบประมาณย่อย">
+                <field name="budget_id" string="งบประมาณหลัก"/>
+                <field name="category_id" string="ประเภทงบประมาณ"/>
+                <field name="allocated_budget" string="งบที่จัดสรร"/>
+                <field name="used_budget" string="งบที่ใช้ไป" readonly="1"/>
+                <field name="remaining_budget" string="งบคงเหลือ" readonly="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Sub Budget Form View -->
+    <record id="view_sub_budget_form" model="ir.ui.view">
+        <field name="name">csit.sub.budget.form</field>
+        <field name="model">csit.sub.budget</field>
+        <field name="arch" type="xml">
+            <form string="งบประมาณย่อย">
+                <sheet>
+                    <group>
+                        <field name="budget_id" string="งบประมาณหลัก" required="1"/>
+                        <field name="category_id" string="ประเภทงบประมาณ" required="1"/>
+                        <field name="allocated_budget" string="งบที่จัดสรร" required="1"/>
+                        <field name="used_budget" string="งบที่ใช้ไป" readonly="1"/>
+                        <field name="remaining_budget" string="งบคงเหลือ" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

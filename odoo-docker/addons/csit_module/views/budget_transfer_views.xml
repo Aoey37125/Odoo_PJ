@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_budget_transfer_form" model="ir.ui.view">
+        <field name="name">csit.budget.transfer.form</field>
+        <field name="model">csit.budget.transfer</field>
+        <field name="arch" type="xml">
+            <form string="การโยกย้ายงบประมาณ">
+                <sheet>
+                    <group>
+                        <field name="budget_id"/>
+                        <field name="from_sub_budget_id"/>
+                        <field name="to_sub_budget_id"/>
+                        <field name="amount"/>
+                        <field name="transfer_date"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_budget_transfer_tree" model="ir.ui.view">
+        <field name="name">csit.budget.transfer.tree</field>
+        <field name="model">csit.budget.transfer</field>
+        <field name="arch" type="xml">
+            <tree string="การโยกย้ายงบประมาณ">
+                <field name="budget_id"/>
+                <field name="from_sub_budget_id"/>
+                <field name="to_sub_budget_id"/>
+                <field name="amount"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_budget_transfer" model="ir.actions.act_window">
+        <field name="name">การโยกย้ายงบประมาณ</field>
+        <field name="res_model">csit.budget.transfer</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem 
+        id="menu_budget_transfer" 
+        name="การโยกย้ายงบประมาณ" 
+        parent="menu_budget_root" 
+        action="action_budget_transfer"
+        sequence="30"/>
+</odoo>
